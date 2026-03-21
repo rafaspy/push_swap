@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafsanch <rafsanch@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: csekakul <csekakul@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/15 17:41:25 by rafsanch          #+#    #+#             */
-/*   Updated: 2026/03/15 17:41:25 by rafsanch         ###   ########.fr       */
+/*   Created: 2026/03/20 08:45:18 by csekakul          #+#    #+#             */
+/*   Updated: 2026/03/20 10:31:46 by csekakul         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ void	stack_add_back(t_stack **stack, int n, char *param)
 	if (!*stack)
 		*stack = init_stack_struct();
 	if (!*stack)
-		error_exit(NULL, NULL, param);
+		error_exit(NULL, NULL, &param);
 	new_array = malloc(sizeof(int) * ((*stack)->size_a + 1));
 	if (!new_array)
-		error_exit(stack, NULL, param);
+		error_exit(stack, NULL, &param);
 	i = 0;
 	while (i < (*stack)->size_a)
 	{
@@ -51,6 +51,7 @@ void	stack_add_back(t_stack **stack, int n, char *param)
 	(*stack)->size_a++;
 	(*stack)->total++;
 }
+
 int	is_duplicate(t_stack **stack)
 {
 	int	i;

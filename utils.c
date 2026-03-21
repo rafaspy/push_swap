@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafsanch <rafsanch@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: rafsanch <rafsanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/14 16:58:31 by rafsanch          #+#    #+#             */
-/*   Updated: 2026/03/14 16:58:31 by rafsanch         ###   ########.fr       */
+/*   Created: 2026/03/20 08:45:44 by csekakul          #+#    #+#             */
+/*   Updated: 2026/03/21 16:15:08 by rafsanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ long	ft_atoi(const char *str)
 	isneg = 1;
 	i = 0;
 	if (str[i] == '+')
-	i++;
+		i++;
 	else if (str[i] == '-')
 	{
 		isneg *= -1;
@@ -68,4 +68,18 @@ long	ft_atoi(const char *str)
 		i++;
 	}
 	return (nb * isneg);
+}
+
+int	is_sorted(t_stack *s)
+{
+	int	i;
+
+	i = 0;
+	while (i < s->size_a - 1)
+	{
+		if (s->a[i] > s->a[i + 1])
+			return (0);
+		i++;
+	}
+	return (1);
 }
