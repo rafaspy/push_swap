@@ -48,18 +48,24 @@ static void	rotate_b_internal(t_stack *s)
 
 void	ra(t_stack *s)
 {
+	if (!s || s->size_a < 2)
+		return ;
 	rotate_a_internal(s);
 	write(1, "ra\n", 3);
 }
 
 void	rb(t_stack *s)
 {
+	if (!s || s->size_b < 2)
+		return ;
 	rotate_b_internal(s);
 	write(1, "rb\n", 3);
 }
 
 void	rr(t_stack *s)
 {
+	if (!s || (s->size_a < 2 && s->size_b < 2))
+		return ;
 	rotate_a_internal(s);
 	rotate_b_internal(s);
 	write(1, "rr\n", 3);

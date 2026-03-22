@@ -72,12 +72,16 @@ static void	push_b_internal(t_stack *s)
 
 void	pa(t_stack *s)
 {
+	if (!s || s->size_b == 0)
+		return ;
 	push_a_internal(s);
 	write(1, "pa\n", 3);
 }
 
 void	pb(t_stack *s)
 {
+	if (!s || s->size_a == 0)
+		return ;
 	push_b_internal(s);
 	write(1, "pb\n", 3);
 }

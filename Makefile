@@ -12,6 +12,9 @@
 
 NAME = push_swap
 
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+
 SRC =	main.c \
 		parsing.c \
 		stack.c \
@@ -20,21 +23,29 @@ SRC =	main.c \
 		rotate.c \
 		reverse_rotate.c \
 		sort_small.c \
+		simple_sort.c \
 		utils.c \
 		sort_helpers.c \
+		split.c
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
+OBJ = $(SRC:.c=.o)
+HEADER = push_swap.h
+RM = rm -f
 
 all: $(NAME)
 
-$(NAME):
-	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	@echo "Nothing to clean yet."
+	$(RM) $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re

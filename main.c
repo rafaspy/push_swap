@@ -34,5 +34,7 @@ int	main(int argc, char **argv)
 		sort_small(a);
 	else if (a->size_a <= 5)
 		sort_four_or_five(a);
+	else
+		simple_sort(a);
 	return (0);
 }

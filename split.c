@@ -73,7 +73,7 @@ int	fill_split(char const *s, char c, char **split)
 		else if ((s[i] == c || !s[i]) && index >= 0)
 		{
 			split[j] = word_dup(s, index, i);
-			if (!split)
+			if (!split[j])
 				return (free_partial_split(split, j), 0);
 			j++;
 			index = -1;
@@ -94,6 +94,6 @@ char	**ft_split(char const *s, char c)
 	if (!split)
 		return (NULL);
 	if (!fill_split(s, c, split))
-		return (NULL);
+			return (NULL);
 	return (split);
 }

@@ -36,18 +36,24 @@ static void	swap_b_internal(t_stack *s)
 
 void	sa(t_stack *s)
 {
+	if (!s || s->size_a < 2)
+		return ;
 	swap_a_internal(s);
 	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack *s)
 {
+	if (!s || s->size_b < 2)
+		return ;
 	swap_b_internal(s);
 	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack *s)
 {
+	if (!s || (s->size_a < 2 && s->size_b < 2))
+		return ;
 	swap_a_internal(s);
 	swap_b_internal(s);
 	write(1, "ss\n", 3);

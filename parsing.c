@@ -47,10 +47,9 @@ void	get_numbers(char *current_arg, t_stack **a)
 	int		i;
 
 	i = 0;
-	//param es el current arg pero parseado por el split
 	param = ft_split(current_arg, ' ');
-	if (!param)
-		error_exit(a, NULL, NULL);
+	if (!param || !param[0])
+		error_exit(a, NULL, param);
 	while (param[i])
 	{
 		if (!input_is_correct(param[i]))
@@ -58,7 +57,7 @@ void	get_numbers(char *current_arg, t_stack **a)
 		n = ft_atoi(param[i]);
 		if (n > INT_MAX || n < INT_MIN)
 			error_exit(a, NULL, param);
-		stack_add_back(a, (int) n, *param);
+		stack_add_back(a, (int) n);
 		i++;
 	}
 	free_split(param);

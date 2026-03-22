@@ -27,7 +27,7 @@ static t_stack	*init_stack_struct(void)
 	return (stack);
 }
 
-void	stack_add_back(t_stack **stack, int n, char *param)
+void	stack_add_back(t_stack **stack, int n)
 {
 	int	*new_array;
 	int	i;
@@ -35,10 +35,10 @@ void	stack_add_back(t_stack **stack, int n, char *param)
 	if (!*stack)
 		*stack = init_stack_struct();
 	if (!*stack)
-		error_exit(NULL, NULL, &param);
+		error_exit(NULL, NULL, NULL);
 	new_array = malloc(sizeof(int) * ((*stack)->size_a + 1));
 	if (!new_array)
-		error_exit(stack, NULL, &param);
+		error_exit(stack, NULL, NULL);
 	i = 0;
 	while (i < (*stack)->size_a)
 	{

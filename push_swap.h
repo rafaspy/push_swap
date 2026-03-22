@@ -42,7 +42,7 @@ int			input_is_correct(char *str);
 void		get_numbers(char *current_arg, t_stack **a);
 void		error_exit(t_stack **a, t_stack **b, char **split);
 int			is_duplicate(t_stack **stack);
-void		stack_add_back(t_stack **stack, int n, char *param);
+void		stack_add_back(t_stack **stack, int n);
 void		free_stack(t_stack **stack);
 void		free_split(char **split);
 void		sa(t_stack *s);
@@ -61,6 +61,7 @@ void		sort_two(t_stack *s);
 void		sort_three(t_stack *s);
 void		sort_small(t_stack *s);
 void		sort_four_or_five(t_stack *s);
+void		simple_sort(t_stack *s);
 void		push_smallest_to_b(t_stack *s);
 
 #endif
